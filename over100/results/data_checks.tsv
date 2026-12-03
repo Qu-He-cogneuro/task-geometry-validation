@@ -1,0 +1,23 @@
+check_id	check	expected	observed	status	detail
+I01	n_subjects	6	6	PASS	
+I02	103 task conditions, identical set in all subjects	103 / identical	103 / identical	PASS	
+I03	FeedbackPos excluded from task set; Rest retained+flagged	0 FeedbackPos rows / ['RestClose','RestOpen']	0 / ['RestClose', 'RestOpen']	PASS	
+I04	intersection(train_beta_files, test_beta_files)	0	0	PASS	max across subjects
+I05	duplicate beta file references within a subject	0	0	PASS	
+I06	beta files shared between subjects	0	0	PASS	
+I07	max repetitions of one task within one run	1	1	PASS	each task at most once per run -> run-balanced design
+I08a	TEST repetitions per condition	(4, 4)	(np.int64(4), np.int64(4))	PASS	
+I08b	TRAINING repetitions per condition	uniform	(np.int64(5), np.int64(8))	NOTE	unequal across tasks (5 to 8); tested as a confound in scripts/26_confounds.py
+I09	cached matrix rows == cached meta rows (all subjects)	equal	1195 vs 1195	PASS	
+I10	cached meta index is RangeIndex(0..n-1)	True	True	PASS	positional data[meta_subset.index] indexing is valid
+I11	cached rows reproduce source NIfTI voxel values (3 spot checks)	< 1e-5	0.00e+00	PASS	sub-01
+I12	sub-01 native matrix NaN fraction / zero-variance voxels	0 / 0	0.00e+00 / 0	PASS	n_vox=84458
+I12	sub-02 native matrix NaN fraction / zero-variance voxels	0 / 0	0.00e+00 / 0	PASS	n_vox=85215
+I12	sub-03 native matrix NaN fraction / zero-variance voxels	0 / 0	0.00e+00 / 0	PASS	n_vox=67444
+I12	sub-04 native matrix NaN fraction / zero-variance voxels	0 / 0	0.00e+00 / 0	PASS	n_vox=69786
+I12	sub-05 native matrix NaN fraction / zero-variance voxels	0 / 0	0.00e+00 / 0	PASS	n_vox=74526
+I12	sub-06 native matrix NaN fraction / zero-variance voxels	0 / 0	0.00e+00 / 0	PASS	n_vox=82499
+I13	MNI condition ordering identical across subjects	sorted(unique) used for every subject	103 conditions, single shared list	PASS	matrices built by iterating one shared `conditions` list per subject
+I15	MNI matrices NaN fraction / all-zero voxel fraction	0 / small	0.00e+00 / 0.0000	PASS	common mask voxels = 134364
+I16	LOSO: held-out excluded from group AND evaluated on opposite block	0	0	PASS	12 folds checked
+I17	bit-identical duplicate beta files (sub-01, all 1195 maps)	0	0	PASS	md5 over file bytes

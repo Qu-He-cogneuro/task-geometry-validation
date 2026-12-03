@@ -1,0 +1,34 @@
+metric	value	note
+subjects_processed	55	FULL BATCH COMPLETE, 0 failures
+subjects_total_in_dataset	55
+raw_dataset_size_gb	193.2	OpenNeuro GraphQL latestSnapshot.size
+derivatives_used	fmriprep-1.3.2	present in-repo for all 55 subjects
+independent_split	run-1 (AP) vs run-2 (PA)	fixed by acquisition design, not chosen post hoc
+n_conditions	13	Stroop(2) Cuedts(2) Axcpt(6) Stern(3)
+counterbalancing	genuine, per-subject randomized	25 distinct task orders / 55 subjects
+noise_model	OLS	changed from AR(1), recorded in replication_plan.md; beta point estimates only, not SEs
+pattern_reliability_median	0.0013	same-condition split-half r after centring; near-zero, consistent with Over100
+task_identification_median_acc	0.0769	= chance (1/13); 21/55 subjects above chance
+rsm_reliability_raw_median	0.8805	uncontrolled
+rsm_reliability_controlled_median	0.6795	same-task-residualized
+rsm_reliability_controlled_range	0.175 - 0.964	across all 55 subjects
+rsm_controlled_all_positive	55/55
+rsm_p_within_task_perm_sig	18/55	strict primary null (p<.05)
+rsm_p_mantel_sig	53/55	secondary null (p<.05)
+fcv_rank1	0.00056	cross-fitted, mean across subjects
+fcv_rank2	0.00096
+fcv_rank3	0.00165
+fcv_rank5	0.00276
+fcv_rank10	0.00518	still rising at max tested rank (rank ceiling 12 for 13 conditions)
+pc_deflation_full_r	0.6214	same-task-controlled reliability, no ablation
+pc_deflation_top10_removed_r	0.6204	nearly unchanged after removing top-10 PCs (cross-fitted; 99.8% retained)
+pc_restriction_top1_only_r	0.0785
+pc_restriction_top10_only_r	0.2193	top-10 PCs ALONE reproduce only ~35% of the full geometry
+cross_subject_loso_median_r	0.82-0.83	both directions, cross-split, N=55 held-out folds each direction
+cross_subject_loso_all_positive	55/55	both directions
+same_split_negative_control_median_r	0.814	NOT inflated relative to cross-split (unlike Over100's 0.92-0.94 vs 0.026-0.048 gap)
+neural_confound_same_task_meanabs_corr	0.846	expected/controlled-for
+neural_confound_run_position_meanabs_corr	0.610	collinear with same-task (distance=0 iff same task); not an independent group-level confound because order varies by subject
+qc_note_small_mask_subject	small mask (56K vs ~145-150K typical voxels) but controlled_r=0.34, p_mantel=0.0065 -- not an outlier, not excluded
+model_classification	C	distributed reproducible geometry, no privileged tiny core
+replicates_over100	yes (strong replication by the pre-specified criteria)	median controlled r 0.544, 0.626, 0.628, 0.680 at N = 15, 26, 37, 55

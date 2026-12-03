@@ -1,0 +1,9 @@
+numpy
+scipy
+pandas
+matplotlib
+nibabel
+nilearn
+h5py
+openneuro-py
+pytest
